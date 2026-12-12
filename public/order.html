@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you · Sevren</title>
+  <meta name="description" content="Your Sevren order.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <meta property="og:title" content="Thank you · Sevren">
+  <meta property="og:description" content="Your Sevren order.">
+  <meta property="og:image" content="/assets/img/editorial/hero-1600.webp">
+  <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div data-header></div>
+  <main class="wrap">
+    <div class="confirm" data-confirm><div class="empty">Loading your order…</div></div>
+  </main>
+  <div data-footer></div>
+  <script type="module">
+    import { api, lkr, esc, $ } from "/assets/js/app.js";
+    const p = new URLSearchParams(location.search);
+    try {
+      const { order: o } = await api(`/api/orders?id=${encodeURIComponent(p.get("id") || "")}&key=${encodeURIComponent(p.get("key") || "")}`);
+      const a = o.shippingAddress;
+      const date = new Date(o.createdAt).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
+      $("[data-confirm]").innerHTML = `
+        <div class="confirm__head">
+          <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/><path d="m17 28 7 7 14-15"/></svg>
+          <p class="eyebrow">Order ${esc(o.number)}</p>
+          <h1>Thank you, ${esc(a.firstName)}.</h1>
+          <p>${o.paymentMethod === "cod" ? `Your order is confirmed. Please have ${lkr(o.total)} ready for the courier.` : "Your payment was received and your order is confirmed."} We've sent the details to ${esc(o.email)}.</p>
+        </div>
+        <div class="panel">
+          <h3>Order summary</h3>
+          ${o.items.map((l) => `<div class="line" style="grid-template-columns:64px 1fr auto"><img src="/assets/img/products/${l.image}-600.webp" alt="" width="64" height="80"><div><div class="line__name">${esc(l.name)}</div><div class="line__meta">${esc(l.colour)} · ${esc(l.size)} · Qty ${l.qty}</div></div><div class="line__price">${lkr(l.lineTotal)}</div></div>`).join("")}
+          <div class="totals">
+            <div><span>Subtotal</span><span>${lkr(o.subtotal)}</span></div>
+            ${o.discount ? `<div><span>Discount (${esc(o.promoCode)})</span><span>−${lkr(o.discount)}</span></div>` : ""}
+            <div><span>Delivery</span><span>${o.shipping ? lkr(o.shipping) : "Free"}</span></div>
+            <div class="grand"><span>Total</span><span>${lkr(o.total)}</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <dl class="kv">
+            <div><dt>Deliver to</dt><dd>${esc(a.firstName)} ${esc(a.lastName)}<br>${esc(a.line1)}${a.line2 ? "<br>" + esc(a.line2) : ""}<br>${esc(a.city)}${a.postalCode ? " " + esc(a.postalCode) : ""}<br>${esc(a.district)} District</dd></div>
+            <div><dt>Delivery</dt><dd>${esc(o.shippingLabel)}</dd></div>
+            <div><dt>Payment</dt><dd>${esc(o.paymentLabel)}${o.paymentStatus === "paid" ? " · Paid" : ""}</dd></div>
+            <div><dt>Placed</dt><dd>${esc(date)}</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <h3>What happens next</h3>
+          <ol class="next-steps">
+            <li>We press, fold and pack your order at our Colombo studio within one working day.</li>
+            <li>You'll get an SMS with the courier's tracking link when it ships.</li>
+            <li>Wrong size? Exchanges are free within 14 days. Write to hello@sevren.lk with your order number.</li>
+          </ol>
+        </div>
+        <p class="center"><a class="btn btn--ghost" href="/shop">Continue shopping</a></p>`;
+    } catch {
+      $("[data-confirm]").innerHTML = `<div class="empty"><h1>We couldn't find that order.</h1><p>Check the link in your confirmation, or contact us.</p><a class="btn" href="/">Go home</a></div>`;
+    }
+  </script>
+</body>
+</html>

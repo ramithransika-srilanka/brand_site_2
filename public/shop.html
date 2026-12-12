@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · Sevren</title>
+  <meta name="description" content="Shop Sevren menswear: linen shirts, oxford shirts, polos, tees, chinos and an unstructured linen blazer. Free delivery over LKR 10,000.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <meta property="og:title" content="Shop · Sevren">
+  <meta property="og:description" content="Shop Sevren menswear: linen shirts, oxford shirts, polos, tees, chinos and an unstructured linen blazer. Free delivery over LKR 10,000.">
+  <meta property="og:image" content="/assets/img/editorial/hero-1600.webp">
+  <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div data-header></div>
+  <main class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Shop</p>
+      <h1>The collection</h1>
+      <p>Ten pieces in linen and cotton, made for the heat. Free island-wide delivery over LKR 10,000, and free exchanges within 14 days.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter by category" data-filters></div><p class="muted center small" data-count></p>
+    <div class="grid" data-grid style="margin-bottom:110px"></div>
+  </main>
+  <div data-footer></div>
+  <script type="module">
+    import { getProducts, productCard, $ } from "/assets/js/app.js";
+    const products = await getProducts();
+    const cats = ["All", ...new Set(products.map((p) => p.category))];
+    let current = new URLSearchParams(location.search).get("c") || "All";
+    function render() {
+      $("[data-filters]").innerHTML = cats.map((c) => `<button class="chip" aria-pressed="${c === current}" data-cat="${c}">${c}</button>`).join("");
+      const list = products.filter((p) => current === "All" || p.category === current);
+      $("[data-count]").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
+      $("[data-grid]").innerHTML = list.map((p) => productCard(p)).join("");
+    }
+    $("[data-filters]").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      current = b.dataset.cat;
+      history.replaceState(null, "", current === "All" ? "/shop" : `/shop?c=${encodeURIComponent(current)}`);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

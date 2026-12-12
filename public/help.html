@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help · Sevren</title>
+  <meta name="description" content="Size guide, delivery, exchanges, FAQ and contact details for Sevren.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <meta property="og:title" content="Help · Sevren">
+  <meta property="og:description" content="Size guide, delivery, exchanges, FAQ and contact details for Sevren.">
+  <meta property="og:image" content="/assets/img/editorial/hero-1600.webp">
+  <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div data-header></div>
+  <main class="wrap">
+    <header class="page-head"><p class="eyebrow">Help</p><h1>How can we help?</h1></header>
+    <article class="prose">
+      <h2 id="sizing">Size guide</h2>
+      <p>Our shirts are cut relaxed and our chinos taper to the ankle. Measurements are of the garment, in inches. If you're between sizes, take the larger shirt and your usual waist.</p>
+      <div data-guides></div>
+      <h2 id="delivery">Delivery</h2>
+      <ul>
+        <li><strong>Island-wide delivery:</strong> 2–4 working days, LKR 450. Free on orders over LKR 10,000.</li>
+        <li><strong>Next-day delivery:</strong> Colombo, Gampaha and Kalutara districts, LKR 950 for orders placed before 2 pm.</li>
+        <li>You'll get an SMS with the courier's tracking link when your order ships.</li>
+      </ul>
+      <h2 id="payment">Payment</h2>
+      <p>We accept Visa, Mastercard and Amex, and cash on delivery anywhere in Sri Lanka. Prices are in Sri Lankan rupees and include all taxes.</p>
+      <h2 id="returns">Exchanges &amp; returns</h2>
+      <p>Exchanges are free within 14 days: send the piece back unworn with its tags and we'll send the new size as soon as it arrives. Prefer a refund? Returns within 14 days are refunded to your card, or by bank transfer for cash-on-delivery orders, less the delivery fee.</p>
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="accordion">
+        <details><summary>Will the linen shrink?</summary><div class="acc-body"><p>No. Every linen piece is garment washed before it reaches you, so it has already done its shrinking. Wash cold and line dry to keep it that way.</p></div></details>
+        <details><summary>Can you hem my chinos?</summary><div class="acc-body"><p>Yes, for free. Bring them to our Colombo 03 studio, or note your inseam when you order and we'll hem them before they ship (add one working day).</p></div></details>
+        <details><summary>Do you do bigger sizes?</summary><div class="acc-body"><p>Shirts, polos and tees run from S to XXL, and chinos from 30 to 38. We're working on 3XL and waist 40 for next season.</p></div></details>
+        <details><summary>Where is it made?</summary><div class="acc-body"><p>Our tees and chinos are cut and sewn in Sri Lanka. Linen is woven from European flax and finished locally.</p></div></details>
+        <details><summary>Can I visit the studio?</summary><div class="acc-body"><p>Yes. We're open for try-ons Tuesday to Saturday, 10 am to 6 pm. Message us first and we'll have your sizes ready.</p></div></details>
+      </div>
+      <h2 id="terms">Terms</h2>
+      <p>This is a demonstration store: products, prices and content are illustrative, and no payment is taken at checkout.</p>
+      <h2 id="contact">Contact us</h2>
+      <p>Email <a class="link" style="text-transform:none;letter-spacing:0;font-size:inherit" href="mailto:hello@sevren.lk">hello@sevren.lk</a> or call +94 11 258 4410, Monday to Saturday, 9 am to 6 pm. Our studio is at 18 Alfred House Gardens, Colombo 03.</p>
+    </article>
+  </main>
+  <div data-footer></div>
+  <script type="module">
+    import { getSizeGuides, esc, $ } from "/assets/js/app.js";
+    const guides = await getSizeGuides();
+    $("[data-guides]").innerHTML = Object.values(guides).map((g) => `<h3 class="guide-title">${esc(g.title)}</h3><table class="size-table"><thead><tr>${g.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${g.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="small">${esc(g.note)}</p>`).join("");
+  </script>
+</body>
+</html>

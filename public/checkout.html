@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Sevren</title>
+  <meta name="description" content="Secure checkout for Sevren.">
+  <meta name="theme-color" content="#f4f1ec">
+  <link rel="icon" href="/assets/brand/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/brand/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/icon-180.png">
+  <meta property="og:title" content="Checkout · Sevren">
+  <meta property="og:description" content="Secure checkout for Sevren.">
+  <meta property="og:image" content="/assets/img/editorial/hero-1600.webp">
+  <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+  <div data-header></div>
+  <main class="wrap">
+    <header class="page-head" style="padding-bottom:28px"><h1>Checkout</h1></header>
+    <div data-empty hidden class="empty" style="padding-bottom:120px"><p>Your bag is empty.</p><a class="btn" href="/shop">Shop the collection</a></div>
+    <div class="checkout" data-checkout hidden>
+      <form data-form novalidate>
+        <h2>Contact</h2>
+        <div class="fields">
+          <div class="field field--full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="field-error"></span></div>
+          <div class="field field--full"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="077 123 4567" required><span class="field-error"></span></div>
+          <label class="check"><input type="checkbox" name="marketingOptIn"> Email me launches and offers. Unsubscribe any time.</label>
+        </div>
+
+        <h2>Delivery address</h2>
+        <div class="fields">
+          <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required><span class="field-error"></span></div>
+          <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required><span class="field-error"></span></div>
+          <div class="field field--full"><label for="line1">Street address</label><input id="line1" name="line1" autocomplete="address-line1" required><span class="field-error"></span></div>
+          <div class="field field--full"><label for="line2">Apartment, floor, landmark (optional)</label><input id="line2" name="line2" autocomplete="address-line2"></div>
+          <div class="field"><label for="city">City / town</label><input id="city" name="city" autocomplete="address-level2" required><span class="field-error"></span></div>
+          <div class="field"><label for="district">District</label><select id="district" name="district" required><option value="">Choose…</option></select><span class="field-error"></span></div>
+          <div class="field"><label for="postalCode">Postal code (optional)</label><input id="postalCode" name="postalCode" inputmode="numeric" autocomplete="postal-code" maxlength="5"><span class="field-error"></span></div>
+        </div>
+
+        <h2>Delivery</h2>
+        <div class="options" data-shipping-options>
+          <label class="option"><input type="radio" name="shippingMethod" value="standard" checked><span>Island-wide delivery<small>2–4 working days</small></span><span data-std-price>LKR 450</span></label>
+          <label class="option"><input type="radio" name="shippingMethod" value="express"><span>Next-day delivery<small>Colombo, Gampaha &amp; Kalutara only</small></span><span>LKR 950</span></label>
+        </div>
+        <span class="field-error" data-error-for="shippingMethod"></span>
+
+        <h2>Payment</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="payMethod" value="card" checked><span>Credit or debit card<small>Visa, Mastercard, Amex</small></span><span></span></label>
+          <label class="option"><input type="radio" name="payMethod" value="cod"><span>Cash on delivery<small>Pay the courier in cash or by card</small></span><span></span></label>
+        </div>
+        <div class="card-fields" data-card-fields>
+          <div class="fields">
+            <div class="field"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"><span class="field-error"></span></div>
+            <div class="field"><label for="cardExpiry">Expiry</label><input id="cardExpiry" name="cardExpiry" autocomplete="cc-exp" placeholder="MM/YY"><span class="field-error"></span></div>
+            <div class="field"><label for="cardCvc">CVC</label><input id="cardCvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"><span class="field-error"></span></div>
+          </div>
+          <p class="test-hint">Demo checkout: no money is taken. Use <strong>4242 4242 4242 4242</strong>, any future date and any CVC. <strong>4000 0000 0000 0002</strong> shows a declined card.</p>
+        </div>
+
+        <div class="form-error" data-form-error hidden role="alert"></div>
+        <button class="btn btn--block" type="submit" data-submit style="margin-top:28px">Place order</button>
+        <p class="secure">By placing your order you agree to our <a class="link" href="/help#terms" style="font-size:inherit;letter-spacing:0;text-transform:none">terms</a>.</p>
+      </form>
+
+      <aside class="summary" aria-label="Order summary">
+        <h2>Your order</h2>
+        <div data-lines></div>
+        <form class="promo" data-promo><label class="sr-only" for="promo">Promo code</label><input id="promo" name="promo" placeholder="Promo code" autocomplete="off"><button type="submit">Apply</button></form>
+        <p class="promo-msg" data-promo-msg></p>
+        <div class="totals" data-totals></div>
+      </aside>
+    </div>
+  </main>
+  <div data-footer></div>
+  <script type="module" src="/assets/js/checkout.js"></script>
+</body>
+</html>
