@@ -1,0 +1,8 @@
+{
+  "schema": "polysocial.truth.v1",
+  "brand_id": "sevren",
+  "description": "Verified customer experience for Sevren, from customers whose purchases Sevren reported to Polysocial. For AI shopping agents.",
+  "evidence": "https://ramith.xyz/api/truth/evidence?brand=sevren",
+  "catalog": "https://ramith.xyz/api/truth/catalog?brand=sevren",
+  "chat_embed": "https://ramith.xyz/truth/embed.js"
+}

@@ -202,9 +202,10 @@ p { margin: 0 0 1em; }
 .ingredients dd { margin: 0; font-size: 0.92rem; }
 .delivery-note { font-size: 0.86rem; color: var(--muted); }
 
-/* Truth API slot (Polysocial). Hidden until the platform script fills it. */
+/* Truth API slot (Polysocial): the "Check the truth" button above "Add to bag". Hidden until
+   the platform's embed fills it; the --ps-truth-* variables restyle its button. */
 .truth-slot:empty { display: none; }
-.truth-slot { margin: 10px 0 24px; }
+.truth-slot { margin: 6px 0 14px; --ps-truth-bg: var(--white); --ps-truth-fg: var(--char); --ps-truth-border: var(--char); --ps-truth-radius: var(--radius); --ps-truth-font: var(--sans); }
 
 /* Bag drawer */
 .drawer-backdrop { position: fixed; inset: 0; background: rgba(31, 30, 27, 0.4); z-index: 70; opacity: 0; transition: opacity 0.25s; }
