@@ -21,7 +21,7 @@ Without `DATABASE_URL`, orders are kept in memory until the server stops.
 |---|---|
 | `/` | Home: hero, new-season essentials, category tiles, The Weekday Set, journal, newsletter |
 | `/shop` | All ten pieces, filter by category (`/shop?c=Shirts`) |
-| `/product?p=<slug>` | Product page: size picker, size guide, fabric and fit, care, and the Truth API slot |
+| `/product?p=<slug>` | Product page: size picker, size guide, fabric and fit, care, and "Check the truth" above "Add to bag" |
 | `/checkout` | Contact, Sri Lankan address (25 districts), delivery, payment, promo code |
 | `/order?id=…&key=…` | Order confirmation |
 | `/about`, `/help` | Brand story and photo credits; size guide, delivery, exchanges, FAQ, contact |
@@ -55,8 +55,16 @@ Tables (created on first use): `customers`, `orders`, `conversion_events`, `subs
 
 - **Customer identity.** Each browser gets a visitor id (`sv_vid`, like Meta's `_fbp`). A `?psclid=` on any landing URL is stored for 28 days (like `fbclid`). Both are saved on the order with the customer's email and phone (`assets/js/polysocial.js`).
 - **Order completed.** `lib/hooks.js` → `onOrderCompleted(order)` runs after every order. Add follow-ups here, such as an order email or a WhatsApp confirmation.
-- **Conversions API.** `lib/conversions.js` builds a Meta CAPI-style `Purchase` event: `event_id` is the order id, `user_data` has SHA-256 hashed email, phone, name, city and visitor id, plus the raw `psclid`, and `custom_data` has the value in LKR and the contents (variant SKUs). Every event is saved to `conversion_events` first. When `POLYSOCIAL_CONVERSIONS_URL` is set, it is POSTed there as `{brand_id, data: [event]}` with `Authorization: Bearer POLYSOCIAL_API_KEY`. `brand_id` defaults to `sevren`. The browser sends its own `Purchase` with the same `event_id`, so the platform can drop the duplicate.
-- **Truth API.** Product pages have `<div class="truth-slot" data-truth-sku="…">`. It stays hidden until `TRUTH.scriptUrl` in `assets/js/polysocial.js` is set (or `window.SEVREN_TRUTH` before it loads). The embed is then loaded and `window.PolysocialTruth.mount(el, {brandId, sku, visitorId})` is called for each slot.
+- **Conversions API.** `lib/conversions.js` builds a Meta CAPI-style `Purchase` event: `event_id` is the order id, `user_data` has SHA-256 hashed email, phone, name, city and visitor id, plus the raw `psclid`, and `custom_data` has the value in LKR and the contents. Each line's `id` is the size variant sold (`SV-LS01-M`) and its `item_group_id` the product (`SV-LS01`). Every event is saved to `conversion_events` first, then POSTed to the platform's Truth API, `POLYSOCIAL_API_URL/api/truth/conversions` (default `https://ramith.xyz`), as `{brand_id, data: [event]}` with `Authorization: Bearer POLYSOCIAL_API_KEY`. The browser sends its own `Purchase` with the same `event_id`, so the platform drops the duplicate. The platform turns each purchase line into a verified purchase, matched to the shopper by their phone hash.
+- **Catalog.** `lib/truth.js` sends the catalog (names, prices, fabric, fit, care, sizes and size guides) to `POLYSOCIAL_API_URL/api/truth/catalog`, so the Truth chat describes each piece from the brand's own data. It runs on the first order after each deploy, and from **/admin → Conversion events → Sync catalog to Polysocial**.
+- **Truth API chat.** Every product page has a **Check the truth** button above **Add to bag** (`<div class="truth-slot" data-truth-sku="…">`, filled by `https://ramith.xyz/truth/embed.js`, see `TRUTH` in `assets/js/polysocial.js`). It opens the platform's Truth chat over the page: what verified buyers say about the piece (fit, fabric, how it held up), how it compares with what the shopper already bought (after signing in with a WhatsApp code), and a chance to review their own purchases. The chat runs on the platform's domain in an iframe, so this site never sees it. The `--ps-truth-*` variables on `.truth-slot` in `site.css` style the button.
+- **For AI shopping agents.** `/.well-known/polysocial.json` points to the platform's evidence API for this brand: verified reviews per product, as JSON.
+
+### Connect to the platform
+
+1. In the platform's `/admin → Brands`, add Sevren with the id `sevren` and press **Issue key**.
+2. Here, set `POLYSOCIAL_API_KEY` to that key (and `POLYSOCIAL_API_URL` if the platform isn't at `https://ramith.xyz`), then redeploy.
+3. In `/admin → Conversion events`, press **Sync catalog to Polysocial**, then **Resend unsent** for orders placed before the key was set.
 
 ## Deploy (its own Vercel project)
 

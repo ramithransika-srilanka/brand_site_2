@@ -17,6 +17,7 @@ export const POST = handle(async (request) => {
       ip: clientIp(request),
       userAgent: request.headers.get("user-agent"),
       sourceUrl: typeof body.eventSourceUrl === "string" ? body.eventSourceUrl.slice(0, 300) : undefined,
+      siteUrl: new URL(request.url).origin, // this site, for the catalog's product links (lib/hooks.js)
     };
     const { order, eventId, hook } = await placeOrder(body, ctx);
     if (hook) waitUntil(hook.catch((err) => console.error("order hook failed", err)));

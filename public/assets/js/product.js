@@ -38,10 +38,10 @@ if (!p) {
           )
           .join("")}
         <p class="field-error" data-size-error></p>
+        <!-- Polysocial Truth API: "Check the truth" and the private trust chat, before checkout (assets/js/polysocial.js). -->
+        <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
         <div class="buy-row">${qtyControl(1, "data-pdp-qty")}<button class="btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button></div>
         <p class="delivery-note">Delivered in 2–4 working days island-wide, next day in Colombo. Free exchanges within 14 days.</p>
-        <!-- Polysocial Truth API: filled by the platform's embed once enabled (assets/js/polysocial.js). -->
-        <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
         <ul class="perks">${p.details.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         <div class="accordion">
           <details open><summary>Description</summary><div class="acc-body"><p>${esc(p.description)}</p></div></details>
@@ -86,5 +86,5 @@ if (!p) {
   $("[data-related]").hidden = false;
 
   track("ViewContent", { content_ids: [p.sku], content_name: p.name, content_category: p.category, value: p.price });
-  mountTruth();
+  mountTruth({ name: p.name, price: p.price, currency: "LKR", category: p.category });
 }

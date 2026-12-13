@@ -6,14 +6,16 @@
 //    platform can tie a purchase to the visit it sent.
 // 2. Events: track("AddToCart", {...}) sends browser events to /api/events,
 //    which saves them and forwards them to the platform (lib/conversions.js).
-// 3. Truth API: product pages have <div class="truth-slot" data-truth-sku="...">.
-//    Set TRUTH.scriptUrl below (or window.SEVREN_TRUTH before this file loads)
-//    once the platform's embed script is ready; it is then loaded and given
-//    each slot. Until then the slots stay empty and hidden.
+// 3. Truth API: product pages have <div class="truth-slot" data-truth-sku="...">
+//    above "Add to bag". mountTruth(product) loads the platform's embed script
+//    (TRUTH.scriptUrl, or window.SEVREN_TRUTH before this file loads), which puts
+//    a "Check the truth" button in each slot. The button opens the platform's
+//    private Truth chat over the page: what verified buyers say, before checkout.
+//    Set scriptUrl to null to turn it off; the slots then stay empty and hidden.
 
 export const TRUTH = Object.assign(
   {
-    scriptUrl: null, // e.g. "https://ramith.xyz/truth/embed.js"
+    scriptUrl: "https://ramith.xyz/truth/embed.js",
     brandId: "sevren",
   },
   window.SEVREN_TRUTH || {}
@@ -77,17 +79,20 @@ export function track(eventName, customData = {}, eventId = newEventId()) {
   return eventId;
 }
 
-export function mountTruth() {
+// product: { name, price, currency, category } for the chat's header and for when the
+// platform hasn't received the catalog yet.
+export function mountTruth(product = {}) {
   const slots = document.querySelectorAll("[data-truth-sku]");
   if (!slots.length || !TRUTH.scriptUrl) return;
+  const run = () => {
+    const api = window.PolysocialTruth;
+    if (api?.mount) slots.forEach((el) => api.mount(el, { brandId: TRUTH.brandId, sku: el.dataset.truthSku, visitorId: visitorId(), product }));
+  };
+  if (window.PolysocialTruth) return run();
   const s = document.createElement("script");
   s.src = TRUTH.scriptUrl;
   s.async = true;
-  s.onload = () => {
-    // Expected platform API; adjust to the real embed once it exists.
-    const api = window.PolysocialTruth;
-    if (api?.mount) slots.forEach((el) => api.mount(el, { brandId: TRUTH.brandId, sku: el.dataset.truthSku, visitorId: visitorId() }));
-  };
+  s.onload = run;
   document.head.appendChild(s);
 }
 
