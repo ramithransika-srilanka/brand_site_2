@@ -38,9 +38,10 @@ if (!p) {
           )
           .join("")}
         <p class="field-error" data-size-error></p>
+        <div class="qty-row"><span class="qty-row__label">Quantity</span>${qtyControl(1, "data-pdp-qty")}</div>
         <!-- Polysocial Truth API: "Check the truth" and the private trust chat, before checkout (assets/js/polysocial.js). -->
         <div class="truth-slot" data-truth-sku="${esc(p.sku)}"></div>
-        <div class="buy-row">${qtyControl(1, "data-pdp-qty")}<button class="btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button></div>
+        <button class="btn btn--block buy-btn" data-pdp-add>Add to bag · ${lkr(p.price)}</button>
         <p class="delivery-note">Delivered in 2–4 working days island-wide, next day in Colombo. Free exchanges within 14 days.</p>
         <ul class="perks">${p.details.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         <div class="accordion">
