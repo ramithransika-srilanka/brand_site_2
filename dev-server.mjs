@@ -20,7 +20,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
   ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain", ".ico": "image/x-icon",
 };
-const API = new Set(["products", "checkout", "orders", "subscribe", "events", "admin"]);
+const API = new Set(["products", "checkout", "orders", "subscribe", "events"]);
 
 async function isFile(p) {
   try { return (await stat(p)).isFile(); } catch { return false; }
