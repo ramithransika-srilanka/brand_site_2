@@ -14,7 +14,7 @@ const form = (over = {}) => ({
   shippingMethod: "standard",
   customer: { email: "Test@Example.com", phone: "0771234567", firstName: "Ama", lastName: "Silva" },
   address: { line1: "1 Temple Rd", city: "Kandy", district: "Kandy" },
-  payment: { method: "card", card: { number: "4242 4242 4242 4242", expiry: "12/30", cvc: "123" } },
+  payment: { method: "card" },
   visitorId: "v_abcdefgh12",
   clickId: "click_1",
   ...over,
@@ -60,7 +60,7 @@ async function flow() {
   assert.match(order.number, /^SV-/);
   assert.equal(order.email, "test@example.com");
   assert.equal(order.paymentStatus, "paid");
-  assert.equal(order.paymentLabel, "Visa ending 4242");
+  assert.equal(order.paymentLabel, "Card (demo)");
   const again = await placeOrder(body, {});
   assert.equal(again.repeated, true, "same checkout id returns the same order");
   const events = await repo.listEvents({});
@@ -69,7 +69,7 @@ async function flow() {
   assert.equal(ev.payload.custom_data.value, order.total);
   assert.equal(ev.payload.user_data.em.length, 64, "email is hashed");
   assert.equal(ev.payload.user_data.psclid, "click_1");
-  await assert.rejects(placeOrder(form({ payment: { method: "card", card: { number: "4000000000000002", expiry: "12/30", cvc: "123" } } })), /declined/);
+  await assert.rejects(placeOrder(form({ payment: {} })), /payment method/);
   await assert.rejects(placeOrder(form({ shippingMethod: "express" })), /Colombo/);
   const cod = await placeOrder(form({ payment: { method: "cod" } }), {});
   assert.equal(cod.order.paymentStatus, "pending");

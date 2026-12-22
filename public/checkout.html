@@ -50,17 +50,10 @@
 
         <h2>Payment</h2>
         <div class="options">
-          <label class="option"><input type="radio" name="payMethod" value="card" checked><span>Credit or debit card<small>Visa, Mastercard, Amex</small></span><span></span></label>
+          <label class="option"><input type="radio" name="payMethod" value="card" checked><span>Pay now by card<small>No card details needed</small></span><span></span></label>
           <label class="option"><input type="radio" name="payMethod" value="cod"><span>Cash on delivery<small>Pay the courier in cash or by card</small></span><span></span></label>
         </div>
-        <div class="card-fields" data-card-fields>
-          <div class="fields">
-            <div class="field"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456"><span class="field-error"></span></div>
-            <div class="field"><label for="cardExpiry">Expiry</label><input id="cardExpiry" name="cardExpiry" autocomplete="cc-exp" placeholder="MM/YY"><span class="field-error"></span></div>
-            <div class="field"><label for="cardCvc">CVC</label><input id="cardCvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"><span class="field-error"></span></div>
-          </div>
-          <p class="test-hint">Demo checkout: no money is taken. Use <strong>4242 4242 4242 4242</strong>, any future date and any CVC. <strong>4000 0000 0000 0002</strong> shows a declined card.</p>
-        </div>
+        <p class="test-hint" data-card-hint>This is a demo store. Pressing Pay confirms your order, and no money is taken.</p>
 
         <div class="form-error" data-form-error hidden role="alert"></div>
         <button class="btn btn--block" type="submit" data-submit style="margin-top:28px">Place order</button>

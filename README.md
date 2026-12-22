@@ -49,7 +49,7 @@ Tables (created on first use): `customers`, `orders`, `conversion_events`, `subs
 
 **Pricing:** standard delivery LKR 450, free from LKR 10,000; next-day LKR 950 (Colombo, Gampaha, Kalutara only). Demo promo codes: `SEVREN10` (10% off), `WELCOME1000` (LKR 1,000 off over LKR 12,000).
 
-**Mock payment** (`lib/payment.js`): card `4242 4242 4242 4242` is approved, `4000 0000 0000 0002` is declined, and cash on delivery leaves the payment pending. Only the card brand and last four digits are stored. To take real payments, replace `charge()` with a gateway such as PayHere and keep its return shape.
+**Mock payment** (`lib/payment.js`): this is a prototype, so checkout asks for no card details. Pressing Pay places the order as paid and reports the purchase to Polysocial, and cash on delivery leaves the payment pending. To take real payments, replace `charge()` with a gateway such as PayHere and keep its return shape.
 
 ## Polysocial hooks
 
