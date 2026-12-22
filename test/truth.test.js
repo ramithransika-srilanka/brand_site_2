@@ -45,15 +45,18 @@ test("with a key, an order is reported to the Truth API and the catalog is synce
   assert.equal(cat[0].body.products[0].url.startsWith("https://sevren.lk/product?p="), true);
 });
 
-test("the order and every earlier order go to the brand's Ads Manager, without the access key", async () => {
+test("the order goes to the Ads Manager with only the email and phone of the buyer", async () => {
   const store = calls.filter((c) => c.url === "https://ramith.xyz/api/truth/store");
   assert.ok(store.length >= 2, "the new order, then everything so far");
   assert.equal(store[0].auth, "Bearer pst_testkeytestkeytestkey");
   const sent = store[0].body.orders[0];
   assert.equal(sent.items[0].sku, "SV-LS01-M");
-  assert.equal(sent.shippingAddress.city, "Kandy");
   assert.equal(sent.email, "a@b.lk");
-  for (const k of ["accessKey", "visitorId", "clickId", "paymentReference"]) assert.ok(!(k in sent), `${k} stays on the site`);
+  assert.ok(sent.phone, "the phone number is sent");
+  for (const k of ["shippingAddress", "accessKey", "visitorId", "clickId", "paymentReference", "customerId"]) assert.ok(!(k in sent), `${k} stays on the site`);
+  assert.ok(!JSON.stringify(store).includes("Temple"), "no address reaches the platform");
+  const conv = calls.find((c) => c.url.endsWith("/api/truth/conversions"));
+  assert.deepEqual(Object.keys(JSON.parse(JSON.stringify(conv.body.data[0].user_data))).sort(), ["em", "external_id", "ph"]);
 });
 
 test("a newsletter signup goes to the Ads Manager too", async () => {
