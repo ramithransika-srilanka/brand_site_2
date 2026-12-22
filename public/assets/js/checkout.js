@@ -90,21 +90,11 @@ function showError(message, field) {
   }
 }
 
-// Card field formatting
-form.cardNumber.addEventListener("input", (e) => {
-  const d = e.target.value.replace(/\D/g, "").slice(0, 19);
-  e.target.value = d.replace(/(.{4})/g, "$1 ").trim();
-});
-form.cardExpiry.addEventListener("input", (e) => {
-  const d = e.target.value.replace(/\D/g, "").slice(0, 4);
-  e.target.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
-});
-
 form.addEventListener("change", (e) => {
   if (e.target.name === "district") syncExpress();
   if (["shippingMethod", "district"].includes(e.target.name)) refresh();
   if (e.target.name === "payMethod") {
-    $("[data-card-fields]").hidden = payMethod() !== "card";
+    $("[data-card-hint]").hidden = payMethod() !== "card";
     if (state.quote) render(state.quote);
   }
   remember();
@@ -123,9 +113,6 @@ form.addEventListener("submit", async (e) => {
   for (const name of ["email", "phone", "firstName", "lastName", "line1", "city", "district"]) {
     if (!form[name].value.trim()) return showError("This field is required.", name);
   }
-  if (payMethod() === "card") {
-    for (const name of ["cardNumber", "cardExpiry", "cardCvc"]) if (!form[name].value.trim()) return showError("This field is required.", name);
-  }
   const btn = $("[data-submit]");
   const label = btn.textContent;
   btn.disabled = true;
@@ -139,7 +126,7 @@ form.addEventListener("submit", async (e) => {
       shippingMethod: shippingMethod(),
       customer: { email: form.email.value, phone: form.phone.value, firstName: form.firstName.value, lastName: form.lastName.value, marketingOptIn: form.marketingOptIn.checked },
       address: { line1: form.line1.value, line2: form.line2.value, city: form.city.value, district: form.district.value, postalCode: form.postalCode.value },
-      payment: { method: payMethod(), card: payMethod() === "card" ? { number: form.cardNumber.value, expiry: form.cardExpiry.value, cvc: form.cardCvc.value } : undefined },
+      payment: { method: payMethod() },
       visitorId: visitorId(),
       clickId: clickId(),
       eventSourceUrl: location.href,
@@ -158,7 +145,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 syncExpress();
-$("[data-card-fields]").hidden = payMethod() !== "card";
+$("[data-card-hint]").hidden = payMethod() !== "card";
 await refresh();
 if (bag.items().length && state.quote) track("InitiateCheckout", { value: state.quote.total, content_ids: state.quote.lines.map((l) => l.sku), num_items: state.quote.itemCount });
 document.addEventListener("bag:change", refresh);

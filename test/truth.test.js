@@ -31,7 +31,7 @@ test("with a key, an order is reported to the Truth API and the catalog is synce
     shippingMethod: "standard",
     customer: { email: "a@b.lk", phone: "0771234567", firstName: "Ama", lastName: "Silva" },
     address: { line1: "1 Temple Rd", city: "Kandy", district: "Kandy" },
-    payment: { method: "card", card: { number: "4242 4242 4242 4242", expiry: "12/30", cvc: "123" } },
+    payment: { method: "card" },
     visitorId: "v_abcdefgh12",
   }, { ip: "203.0.113.1", userAgent: "test", sourceUrl: "https://evil.example/checkout", siteUrl: "https://sevren.lk" });
   await order.hook;
